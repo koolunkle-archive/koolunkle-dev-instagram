@@ -25,6 +25,7 @@ g{color:var(--g)} r{color:#FF6B6B}
 .shots:has(.vid){background:transparent}
 .shot.vid{background:transparent;box-shadow:0 0 0 2400px var(--bg)}
 .badge,.t,.sub,.credit{z-index:1}
+.sub code{font-family:'JetBrains Mono',monospace;font-size:32px;color:var(--g);font-variant-ligatures:none}
 .box{position:absolute;border:5px solid var(--g);border-radius:14px;background:rgba(125,227,160,.18)}
 .end .lb{font-size:30px;font-weight:700;color:var(--g)}
 .end{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;text-align:center;padding:250px 60px 350px}
@@ -102,6 +103,24 @@ const REELS = {
       fix:  { end: true, lb: 'AI 답변대로 바꿈 ✂️', t: 'enum은 <g>값만</g>,<br>글자는 <g>UI</g>가', p: '<span class="chip">fun FilterTime.toLabelRes(): Int = when (this)</span><br>when으로 전부 나열하면<br>빠뜨린 값을 컴파일 단계에서 알려줌', c: 'keycat-healing' },
       end:  { end: true, lb: '오늘의 회고', t: '구조를 먼저,<br><g>역할의 차이</g>를 이해하며', p: '구조를 먼저 생각하고, 역할의 차이를 이해하며<br>코드를 나누는 개발자가 되고 싶다', c: 'keycat-smile' },
     },
+  },
+  '26': {
+    badge: '레시피 앱 화면 · 부트캠프 29일차',
+    credit: 'UI 디자인: Jega-Jnr, Figma Community "Food Recipe App"',
+    frames: Object.assign(Object.fromEntries([
+      'backStack = [Splash]',
+      'replace(SignIn) → [SignIn]',
+      'replace(SignUp) → [SignUp]',
+      'replace(SignIn) → [SignIn]',
+      'clear() + add(Main) → [Main]',
+      'tab: replace(SavedRecipes) → [SavedRecipes]',
+      'tab: replace(Notification) → [Notification]',
+      'tab: replace(Profile) → [Profile]',
+    ].map((c, i) => ['nav' + i, { t: '화면 이동 = <g>리스트 조작</g> 🧭', sub: `<code>${c}</code>`, shots: [{ vid: true }] }])), {
+      why:  { end: true, lb: 'AI 답변에서 얻은 것 💡', t: '맨 위만<br><g>바꿔 끼우기</g> 🔁', p: '<span class="chip">this[lastIndex] = route</span><br>back stack은 화면 키를 담은 리스트<br>화면 이동 = 그 리스트를 조작하는 것', c: 'keycat-healing' },
+      back: { end: true, lb: '탭을 오간 뒤 뒤로 가기 👉', t: '스택에 하나뿐이라<br><g>바로 앱 종료</g>', p: '로그인 화면으로도, 지난 탭으로도<br>돌아가지 않음', c: 'keycat-smile' },
+      end:  { end: true, lb: '오늘의 회고', t: '도구보다<br><g>원리</g> 먼저', p: '도구를 쓰기 전에 원리를 먼저<br>이해하는 개발자가 되고 싶다', c: 'keycat-smile' },
+    }),
   },
 };
 // 폰 스크린샷(1080x2340)의 y=100부터 515px 폭으로 축소해 보여줌. box = 폰 좌표 [x1,y1,x2,y2]

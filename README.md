@@ -100,6 +100,7 @@ PR 번호는 [gangnam3-java-oop](https://github.com/SurvivalCodingCampus/gangnam
 | 23 | android#16 | 생존 일지 #7 | Stability 경고를 receiver로 숨겼다가 AI 검토 후 되돌림. 리뷰 봇 일화 제외 |
 | 24 | android#22 | 생존 일지 #8 | 검색어는 debounce, 필터는 즉시 combine. Dinner 칩 별 회고. 7장 @Immutable 리컴포지션 측정(검색·필터)은 PR 이후 추가 실험 |
 | 25 | android#27 | 생존 일지 #9 | enum은 값만, 라벨은 UI 계층 확장 함수(toLabelRes). 지난 PR의 enum(@StringRes label)과 비교. 리뷰 봇 일화 제외 |
+| 26 | android#28 | 생존 일지 #10 | Navigation3 back stack = 화면 키 리스트. replace(맨 위 교체), 로그인 시 clear+add, 탭 전용 스택. PR 회고의 수료 인사·리뷰 봇 일화 제외 |
 
 ### 릴스
 
@@ -111,6 +112,7 @@ PR 번호는 [gangnam3-java-oop](https://github.com/SurvivalCodingCampus/gangnam
 | reels/23.mp4 | android#16 | 스플래시, 저장한 레시피 목록, Stability 경고 |
 | reels/24.mp4 | android#22 | 검색 debounce, Rate 필터 즉시 반영, Dinner 칩 별, @Immutable 리컴포지션 추가 실험 |
 | reels/25.mp4 | android#27 | 홈 카테고리 선택, 북마크 토글, enum 문자열 리소스 분리 |
+| reels/26.mp4 | android#28 | Splash → 로그인 ↔ 회원가입 → 탭 이동 녹화 + backStack 변화 자막, 뒤로 가기 = 앱 종료 |
 
 ## 라이선스
 
