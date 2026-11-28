@@ -1,7 +1,9 @@
 # koolunkle-dev-instagram
 
 Instagram [@koolunkle.dev](https://www.instagram.com/koolunkle.dev/) 카드뉴스·릴스 원고와 렌더러입니다.
-부트캠프 과제 PR 회고([gangnam3-java-oop](https://github.com/SurvivalCodingCampus/gangnam3-java-oop/pulls?q=is%3Apr+state%3Aclosed+author%3Akoolunkle), [gangnam3-android](https://github.com/SurvivalCodingCampus/gangnam3-android/pulls?q=is%3Apr+state%3Aclosed+author%3Akoolunkle))를 1080×1350 카드와 1080×1920 릴스로 만듭니다.
+개발하며 배우고 겪은 것을 1080×1350 카드와 1080×1920 릴스로 만듭니다.
+
+26번까지는 부트캠프 과제 PR 회고([gangnam3-java-oop](https://github.com/SurvivalCodingCampus/gangnam3-java-oop/pulls?q=is%3Apr+state%3Aclosed+author%3Akoolunkle), [gangnam3-android](https://github.com/SurvivalCodingCampus/gangnam3-android/pulls?q=is%3Apr+state%3Aclosed+author%3Akoolunkle))를 바탕으로 했습니다.
 
 ![예시 카드](out/keycat/01.png)
 
@@ -31,16 +33,16 @@ node render.mjs 07 08    # 일부만
 
 ### 새 카드 추가
 
-1. `content/series.js`에 `{ id, pr, badge, slides: [...] }` 추가 (블록 종류는 파일 상단 주석과 `card.html`의 `blocks` 참고)
+1. `content/series.js`에 `{ id, badge, slides: [...] }` 추가. 출처가 PR이면 `pr`도 적는다 (블록 종류는 파일 상단 주석과 `card.html`의 `blocks` 참고)
 2. `node render.mjs <id>` 후 `out/<id>/` 확인
 3. 아래 표에 한 줄 추가
 
 ### 릴스
 
-1. 앱 화면은 gangnam3-android의 로컬 `demo/reels` 브랜치(debug 전용 `DemoActivity`)를 휴대폰에서 실행해 `adb shell screenrecord`로 녹화하거나 `screencap`으로 캡처
+1. 앱 화면은 휴대폰에서 실행해 `adb shell screenrecord`로 녹화하거나 `screencap`으로 캡처 (20~26번 레시피 앱은 gangnam3-android의 로컬 `demo/reels` 브랜치, debug 전용 `DemoActivity` 사용)
 2. `template/reel.html`의 `REELS`에 프레임 원고 추가 → Chrome headless로 1080×1920 PNG 렌더 (`?r=<id>&f=<프레임>`)
 3. ffmpeg로 녹화본 + 오버레이 합성, 장면 사이는 `xfade`. 출력은 반드시 `-pix_fmt yuv420p` (아니면 재생 안 됨)
-4. 위 250px·아래 350px은 인스타 UI에 가려지므로 비워 둔다. 앱 화면이 나오면 디자인 출처(Jega-Jnr, Figma Community "Food Recipe App")를 표기
+4. 위 250px·아래 350px은 인스타 UI에 가려지므로 비워 둔다. 남의 디자인이 들어간 화면이면 디자인 출처를 표기 (레시피 앱: Jega-Jnr, Figma Community "Food Recipe App")
 
 #### 프레임 종류 (`template/reel.html`)
 
@@ -103,11 +105,11 @@ D=8
 
 ## 작성 규칙
 
-- 내용은 원본 PR과 일치시킨다. PR에서 고치지 않은 리뷰 봇 지적은 해결된 것처럼 쓰지 않는다.
+- 내용은 원본(PR, 커밋, 메모 등)과 일치시킨다. 원본에서 고치지 않은 리뷰 지적은 해결된 것처럼 쓰지 않는다.
 - "리뷰 봇한테 혼난 썰" 시리즈는 봇의 지적 장면을 직접 보여준다.
 - 다음 콘텐츠를 약속하는 문구("다음은 ~")는 쓰지 않는다.
 - 갑작스러운 "범인은~" 전개 대신 앞 장면에서 자연스럽게 이어지게 한다.
-- 회고 장(`오늘의 회고`)은 PR 회고 원문 기준. 원문이 아니면 `오늘의 교훈`으로 표기한다.
+- 회고 장(`오늘의 회고`)은 원본에 적힌 회고 문장 기준. 원문이 아니면 `오늘의 교훈`으로 표기한다.
 - 코드 한 줄은 고정폭 44~48자 이내.
 
 ### 캡션 형식
@@ -118,26 +120,26 @@ D=8
 개념 설명 (2~4줄)
 내 실수/경험
 
-부트캠프 N일차 ...           ← N은 PR 제목의 일차
+맥락 한 줄                    ← 예: 부트캠프 N일차 (N은 PR 제목의 일차)
 
 💬 댓글 질문                   ← 카드뉴스는 마지막 카드 질문과 같게
 
-UI 디자인: Jega-Jnr, Figma Community "Food Recipe App"   ← 앱 화면이 나올 때만
+UI 디자인: ...                 ← 남의 디자인이 들어간 화면이 나올 때만
 
-#개발자 #코딩공부 #부트캠프 #자바 #코틀린 #개발자일상 #데브스타그램 #코딩생존기 #주제1 #주제2
+#개발자 #코딩공부 #자바 #코틀린 #개발자일상 #데브스타그램 #코딩생존기 (#부트캠프) #주제1 #주제2
 ```
 
-- 해시태그는 고정 8개 + 주제 2개.
+- 해시태그는 고정 7개 + 주제 2개. 부트캠프 콘텐츠면 `#부트캠프`를 더한다 (26번까지는 모두 포함).
 - 릴스 캡션은 같은 폴더의 카드뉴스 캡션과 따로 쓴다. 훅·댓글 질문·주제 해시태그를 다르게 하고, 영상에 담긴 장면 위주로 설명한다.
-- PR 이후 따로 해 본 측정이나 실험은 "추가 실험"으로 표기해 PR 내용과 구분한다.
+- 원본 이후 따로 해 본 측정이나 실험은 "추가 실험"으로 표기해 원본 내용과 구분한다.
 - 확인하지 않은 동작은 단정하지 않는다. 폰에서 직접 확인한 것만 "~된다"로 쓴다.
 
-## 폴더 ↔ PR
+## 폴더 ↔ 출처
 
-PR 번호는 [gangnam3-java-oop](https://github.com/SurvivalCodingCampus/gangnam3-java-oop) 기준, `android#N`은 [gangnam3-android](https://github.com/SurvivalCodingCampus/gangnam3-android) 기준입니다.
+`#N`은 [gangnam3-java-oop](https://github.com/SurvivalCodingCampus/gangnam3-java-oop), `android#N`은 [gangnam3-android](https://github.com/SurvivalCodingCampus/gangnam3-android)의 PR 번호입니다. PR이 아닌 출처는 저장소나 링크를 적습니다.
 
 
-| 폴더 | PR | 시리즈 | 비고 |
+| 폴더 | 출처 | 시리즈 | 비고 |
 |---|---|---|---|
 | legacy/01 | #30 | AI가 또 거짓말함 #1 | PNG만 있음 |
 | legacy/03 | #70 | 리뷰 봇한테 혼난 썰 #1 | PNG만 있음 |
@@ -164,11 +166,11 @@ PR 번호는 [gangnam3-java-oop](https://github.com/SurvivalCodingCampus/gangnam
 | 23 | android#16 | 생존 일지 #7 | Stability 경고를 receiver로 숨겼다가 AI 검토 후 되돌림. 리뷰 봇 일화 제외 |
 | 24 | android#22 | 생존 일지 #8 | 검색어는 debounce, 필터는 즉시 combine. Dinner 칩 별 회고. 7장 @Immutable 리컴포지션 측정(검색·필터)은 PR 이후 추가 실험 |
 | 25 | android#27 | 생존 일지 #9 | enum은 값만, 라벨은 UI 계층 확장 함수(toLabelRes). 지난 PR의 enum(@StringRes label)과 비교. 리뷰 봇 일화 제외 |
-| 26 | android#28 | 생존 일지 #10 | Navigation3 back stack = 화면 키 리스트. replace(맨 위 교체), 로그인 시 clear+add, 탭 전용 스택. PR 회고의 수료 인사·리뷰 봇 일화 제외 |
+| 26 | android#28 | 생존 일지 #10 | Navigation3 back stack = 화면 키 리스트. replace(맨 위 교체), 로그인 시 clear+add, 탭 전용 스택. PR 회고의 개인 인사·리뷰 봇 일화 제외 |
 
 ### 릴스
 
-| 파일 | PR | 내용 |
+| 파일 | 출처 | 내용 |
 |---|---|---|
 | reels/20.mp4 | android#1 | 고정 value vs 부르는 쪽 상태 입력창, Modifier 순서 실험 |
 | reels/21.mp4 | android#8 | 버튼 3종 눌림 색, 별점 다이얼로그 |
