@@ -42,6 +42,54 @@ node render.mjs 07 08    # 일부만
 3. ffmpeg로 녹화본 + 오버레이 합성, 장면 사이는 `xfade`. 출력은 반드시 `-pix_fmt yuv420p` (아니면 재생 안 됨)
 4. 위 250px·아래 350px은 인스타 UI에 가려지므로 비워 둔다. 앱 화면이 나오면 디자인 출처(Jega-Jnr, Figma Community "Food Recipe App")를 표기
 
+#### 프레임 종류 (`template/reel.html`)
+
+| 종류 | 원고 키 | 앱 화면 자리 | 오버레이 배경 |
+|---|---|---|---|
+| 가로 창 | `t`, `cap`, `chip` | 960×760, 위치 (60, 560) | 투명 `00000000` |
+| 세로 폰 | `t`, `sub`, `shots: [{ vid: true }]` | 515×1040, 위치 (282, 490) | 투명 `00000000` |
+| 스크린샷 | `t`, `sub`, `shots: [{ src, boxes }]` | 없음 (PNG 안에 포함) | `171C22FF` |
+| 글자 장면 | `end: true`, `lb`, `t`, `p`, `c` | 없음 | `171C22FF` |
+
+#### 명령 (Git Bash 기준)
+
+```bash
+F=ffmpeg; T=$(cygpath -m $PWD/template/reel.html)
+CHROME="/c/Program Files/Google/Chrome/Application/chrome.exe"
+ENC="-c:v libx264 -profile:v high -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -r 30 -crf 18 -an"
+
+# 1) 녹화 (Git Bash가 /sdcard 경로를 바꾸지 않게 MSYS_NO_PATHCONV=1)
+export MSYS_NO_PATHCONV=1
+adb shell cmd statusbar collapse
+adb shell screenrecord --time-limit 20 /sdcard/rec.mp4   # 그동안 adb shell input tap x y 로 조작
+adb pull /sdcard/rec.mp4 rec.mp4 && adb shell rm /sdcard/rec.mp4
+unset MSYS_NO_PATHCONV
+
+# 2) 오버레이 PNG (앱 화면이 깔리는 프레임은 투명 배경, 글자 장면은 171C22FF)
+"$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1   --window-size=1080,1920 --default-background-color=00000000 --virtual-time-budget=4000   --screenshot="$(cygpath -w $PWD/o_nav.png)" "file:///$T?r=26&f=nav0"
+
+# 3-a) 세로 폰 장면: 상태 표시줄을 잘라 515×1040에 맞춤 (D초, 마지막 프레임은 tpad로 유지)
+D=8
+"$F" -y -i rec.mp4 -i o_nav.png -filter_complex "[0]fps=30,trim=1.0,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=2,trim=0:$D,crop=1062:2145:0:118,scale=515:1040[p];color=c=0x171C22:s=1080x1920:r=30:d=$D[bg];[bg][p]overlay=282:490[o];[o][1]overlay,settb=1/30,format=yuv420p" -t $D $ENC sA.mp4
+
+# 3-b) 가로 창 장면: 화면 위쪽 일부를 960×760에 맞춤
+"$F" -y -i rec.mp4 -i o_win.png -filter_complex "[0]fps=30,trim=1.0,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=2,trim=0:$D,crop=1080:855:0:488,scale=960:760[v];color=c=0x171C22:s=1080x1920:r=30:d=$D[bg];[bg][v]overlay=60:560[b];[b][1]overlay,settb=1/30,format=yuv420p" -t $D $ENC sB.mp4
+
+# 3-c) 글자 장면: PNG 한 장을 d초 영상으로
+"$F" -y -loop 1 -t 4 -i o_end.png -vf "fps=30,format=yuv420p,settb=1/30" $ENC sC.mp4
+
+# 4) 이어 붙이기: offset = 앞 장면들 길이 합 - 0.4 × 전환 횟수
+"$F" -y -i sA.mp4 -i sB.mp4 -i sC.mp4 -filter_complex "[0]settb=1/30[a];[1]settb=1/30[b];[2]settb=1/30[c];[a][b]xfade=duration=0.4:offset=7.6[x1];[x1][c]xfade=duration=0.4:offset=15.2,format=yuv420p" $ENC -movflags +faststart out/reels/<id>.mp4
+
+# 5) 커버: 대표 장면의 한 프레임
+"$F" -y -ss 3 -i sA.mp4 -frames:v 1 out/reels/<id>-cover.png
+```
+
+- 프레임 원고 하나에 자막만 바꿔 여러 장 렌더한 뒤 `overlay=enable='between(t,a,b)'`를 이어 걸면 장면 중간에 자막을 바꿀 수 있다 (26번 backStack 자막).
+- `screenrecord`는 화면이 바뀔 때만 프레임을 남기는 가변 프레임레이트라 `fps=30`으로 고정하고, 녹화가 일찍 끝나면 `tpad`로 마지막 화면을 늘린다.
+- 크롭 경계에 걸친 UI(옆 카드 끝, 버튼 아래 끝, 갤럭시 엣지 패널 손잡이)는 크롭 범위를 옮기거나 `drawbox=...:color=0xFFFFFF@1:t=fill:enable='between(t,a,b)'`로 앱 배경색을 덮어 가린다. 홈 배경은 `#FFFFFF`(탭 화면) 또는 `#FAFAFA`.
+- 합성 후 `-ss <초>`로 장면마다 한 프레임씩 뽑아 잘린 곳이 없는지 확인한다.
+
 ## 캐릭터
 
 | | 파일 | 사용 |
@@ -64,9 +112,25 @@ node render.mjs 07 08    # 일부만
 
 ### 캡션 형식
 
-훅 한 줄 + 이모지 → 개념 설명 → 내 실수/경험 + "부트캠프 N일차"(PR 제목 기준) → 마지막 카드와 같은 댓글 질문
+```
+훅 한 줄 + 이모지
 
-해시태그: 고정 8개 `#개발자 #코딩공부 #부트캠프 #자바 #코틀린 #개발자일상 #데브스타그램 #코딩생존기` + 주제 2개
+개념 설명 (2~4줄)
+내 실수/경험
+
+부트캠프 N일차 ...           ← N은 PR 제목의 일차
+
+💬 댓글 질문                   ← 카드뉴스는 마지막 카드 질문과 같게
+
+UI 디자인: Jega-Jnr, Figma Community "Food Recipe App"   ← 앱 화면이 나올 때만
+
+#개발자 #코딩공부 #부트캠프 #자바 #코틀린 #개발자일상 #데브스타그램 #코딩생존기 #주제1 #주제2
+```
+
+- 해시태그는 고정 8개 + 주제 2개.
+- 릴스 캡션은 같은 폴더의 카드뉴스 캡션과 따로 쓴다. 훅·댓글 질문·주제 해시태그를 다르게 하고, 영상에 담긴 장면 위주로 설명한다.
+- PR 이후 따로 해 본 측정이나 실험은 "추가 실험"으로 표기해 PR 내용과 구분한다.
+- 확인하지 않은 동작은 단정하지 않는다. 폰에서 직접 확인한 것만 "~된다"로 쓴다.
 
 ## 폴더 ↔ PR
 
