@@ -98,6 +98,8 @@ PR 번호는 [gangnam3-java-oop](https://github.com/SurvivalCodingCampus/gangnam
 | 21 | android#8 | 생존 일지 #6 | 컴포넌트 역할 분담 (Dialog는 부르는 쪽이 감싸기). 리뷰 봇 일화 제외 |
 | 22 | android#12 | 일상 비유로 배우는 개념 #7 | debounce(엘리베이터 문) + flowOn. 로그인·회원가입 화면과 회고는 제외 |
 | 23 | android#16 | 생존 일지 #7 | Stability 경고를 receiver로 숨겼다가 AI 검토 후 되돌림. 리뷰 봇 일화 제외 |
+| 24 | android#22 | 생존 일지 #8 | 검색어는 debounce, 필터는 즉시 combine. Dinner 칩 별 회고. 7장 @Immutable 리컴포지션 측정(검색·필터)은 PR 이후 추가 실험 |
+| 25 | android#27 | 생존 일지 #9 | enum은 값만, 라벨은 UI 계층 확장 함수(toLabelRes). 지난 PR의 enum(@StringRes label)과 비교. 리뷰 봇 일화 제외 |
 
 ### 릴스
 
@@ -107,6 +109,8 @@ PR 번호는 [gangnam3-java-oop](https://github.com/SurvivalCodingCampus/gangnam
 | reels/21.mp4 | android#8 | 버튼 3종 눌림 색, 별점 다이얼로그 |
 | reels/22.mp4 | android#12 | 로그인·회원가입 화면, 반복된 입력칸 6개 |
 | reels/23.mp4 | android#16 | 스플래시, 저장한 레시피 목록, Stability 경고 |
+| reels/24.mp4 | android#22 | 검색 debounce, Rate 필터 즉시 반영, Dinner 칩 별, @Immutable 리컴포지션 추가 실험 |
+| reels/25.mp4 | android#27 | 홈 카테고리 선택, 북마크 토글, enum 문자열 리소스 분리 |
 
 ## 라이선스
 
